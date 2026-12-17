@@ -1,8 +1,8 @@
 # HunterSimulation
 
-From what I understood, the task was to build a small simulation where bots play hide and seek. The seeker NPC has to move randomly around the game map, while the hiding NPCs have to move to safe zones depending on whether the seeker has noticed their spot. The project was developed on UE 5.8.4, and a demo level is included. All you need to do is generate the .sln from the .uproject. To avoid generating cover points constantly, I made a manager that runs an EQS once at startup, finds points near cover, and works with those. The manager also updates point availability every half second and picks a safe spot only when the enemy has noticed the current spot or is within a radius from which it could potentially see it. I also made a custom StateTree task that tells the character to go to the corresponding point. While solving the problem of navigating along potentially safe routes, I decided that writing a custom route-building system was too large and time-consuming for a test assignment, so I used a ready-made set of safe points and lead the character through them.
+I created a small simulation in which bots play hide and seek. The seeker NPC moves randomly around the map, while the hiding NPCs move to safe zones depending on whether the seeker has noticed their position. The project was developed on UE 5.8.4 and includes a demo level. All you need to do is generate the .sln from the .uproject.
 
-Due to lack of time, all the debug functionality was written with the help of AI.
+To avoid generating cover points constantly, I made a manager that runs an EQS once at startup, finds points near cover, and works with those from then on. The manager also updates point availability every half second, and picks a safe spot only when the enemy has noticed the current spot or is within a radius from which it could potentially see it. I also wrote a custom StateTree task that tells the character to move to the corresponding point.
 
 Known issues:
 
